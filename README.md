@@ -36,3 +36,62 @@ allowed_services = ["lambda", "s3", "iam"]
 ### Allowed services
 
 Only services in the allowlist can be called. Default: `lambda`, `s3`, `iam`. Service names are case-insensitive.
+
+## Installation
+
+### VS Code
+mcp.json
+```json
+{
+	"servers": {
+		"aws-mcp": {
+      		"command": "/path/to/uv",
+      		"args": [
+			  "--directory",
+      		  "/path/to/project/aws_mcp",
+      		  "run",
+      		  "main.py"
+      		]
+    	},
+         "awslabs.aws-documentation-mcp-server": {
+            "command": "uvx",
+            "args": ["awslabs.aws-documentation-mcp-server@latest"],
+            "env": {
+              "FASTMCP_LOG_LEVEL": "ERROR",
+              "AWS_DOCUMENTATION_PARTITION": "aws",
+              "MCP_USER_AGENT": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+            },
+        "disabled": false,
+        "autoApprove": []
+        }
+}
+```
+
+### Cursore
+mcp.json
+```json
+{
+  "mcpServers": {
+    "aws-mcp": {
+      "command": "/path/to/uv",
+      "args": [
+        "--directory",
+        "/path/to/projects/aws_mcp",
+        "run", 
+        "main.py"
+      ]
+    },
+    "awslabs.aws-documentation-mcp-server": {
+      "command": "uvx",
+      "args": ["awslabs.aws-documentation-mcp-server@latest"],
+      "env": {
+        "FASTMCP_LOG_LEVEL": "ERROR",
+        "AWS_DOCUMENTATION_PARTITION": "aws",
+        "MCP_USER_AGENT": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
+```
