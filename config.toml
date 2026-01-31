@@ -1,0 +1,18 @@
+# AWS MCP config (copy to config.toml and edit)
+# Env vars AWS_REGION and AWS_MCP_ALLOWED_SERVICES override these values.
+
+[aws_mcp]
+# AWS region for API calls (optional; boto3 default used if unset)
+region = "us-east-1"
+
+# Allowed AWS service names (boto3 client names). Only these can be used with aws_api_call.
+allowed_services = [
+    "lambda", 
+    "s3", 
+    "iam", 
+    "ec2",
+    "sts",
+    "sqs",
+    "sns",
+    "vpc"
+]
