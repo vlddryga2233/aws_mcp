@@ -95,3 +95,39 @@ mcp.json
   }
 }
 ```
+
+### GitHub and Atlassian MCP servers
+
+A project-level `.cursor/mcp.json` in this repo includes **GitHub** and **Atlassian** MCP servers. Adjust paths and tokens as below.
+
+#### GitHub MCP
+
+1. Create a [GitHub Personal Access Token](https://github.com/settings/tokens) (classic) with at least the **repo** scope.
+2. In `.cursor/mcp.json`, replace `YOUR_GITHUB_PAT_HERE` in the `github` server’s `env.GITHUB_PERSONAL_ACCESS_TOKEN` with your token (or set the env var in your shell if your editor expands it).
+3. **Optional (Docker):** Use the official GitHub MCP image instead of npx:
+   ```json
+   "github": {
+     "command": "docker",
+     "args": ["run", "-i", "--rm", "ghcr.io/github/github-mcp-server"],
+     "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_TOKEN" }
+   }
+   ```
+   Requires Docker; token can also be passed via `-e GITHUB_PERSONAL_ACCESS_TOKEN=...` in `args`.
+
+#### Atlassian MCP (Jira, Confluence, Compass)
+
+- Uses the **remote** server at `https://mcp.atlassian.com/v1/mcp` (no local command).
+- On first use, Cursor will open a browser for **OAuth 2.1** sign-in to your Atlassian Cloud site.
+- Requires an Atlassian Cloud site with Jira and/or Confluence.
+- **Older Cursor:** If the `url` type is not supported, use the proxy:
+  ```json
+  "Atlassian-MCP-Server": {
+    "command": "npx",
+    "args": ["-y", "mcp-remote", "https://mcp.atlassian.com/v1/mcp"]
+  }
+  ```
+  (Node.js v18+ and npx required; keep the terminal session running if your client runs the command.)
+
+#### Paths
+
+- Update **aws-mcp** `command` and `args` so `"/path/to/uv"` and `"/path/to/projects/aws_mcp"` point to your `uv` binary and this project directory.

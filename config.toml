@@ -7,12 +7,14 @@ region = "us-east-1"
 
 # Allowed AWS service names (boto3 client names). Only these can be used with aws_api_call.
 allowed_services = [
-    "lambda", 
-    "s3", 
-    "iam", 
+    "lambda",
+    "s3",
+    "iam",
     "ec2",
     "sts",
     "sqs",
     "sns",
-    "vpc"
+    "vpc",
+    "cloudwatch",
+    "logs"
 ]
